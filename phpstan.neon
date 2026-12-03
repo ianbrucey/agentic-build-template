@@ -1,0 +1,8 @@
+parameters:
+    level: 7
+    paths:
+        - app
+    # Generate the baseline on day one (vendor/bin/phpstan analyse --generate-baseline)
+    # so the gate starts green and only new violations fail. Shrink the baseline
+    # as debt is paid; never grow it to silence a new error without a decision.
+    # baseline: phpstan-baseline.neon
