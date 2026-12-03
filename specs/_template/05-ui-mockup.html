@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>&lt;NNN&gt; — &lt;Feature name&gt; — UI mockup</title>
+<style>
+  /* Mockup skeleton — self-contained, no external assets.
+     1. Paste your theme tokens from docs/UI_STANDARDS.md §1 into :root.
+     2. Replace the demo sections with the feature's screens.
+     3. 390px layout first, then desktop. Synthetic data only.
+     Required coverage: every permitted actor's view; empty, loading,
+     validation, denied, conflict, success states; destructive-action
+     confirmation; realistic data volume. */
+  :root {
+    --bg: #0b0b10;
+    --surface: #16161f;
+    --surface-2: #1e1e2a;
+    --border: rgba(255,255,255,.12);
+    --ink: #f3f4f6;
+    --ink-soft: #b6bcc9;
+    --accent: #6d8dff;
+    --accent-ink: #ffffff;
+    --danger: #f26d6d;
+    --radius: 16px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: system-ui, -apple-system, sans-serif;
+    color: var(--ink);
+    background: var(--bg);
+    min-height: 100vh;
+  }
+  .wrap { max-width: 480px; margin: 0 auto; padding: 16px; }
+  @media (min-width: 900px) { .wrap { max-width: 1100px; } }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin-bottom: 16px;
+  }
+  h1 { font-size: 1.4rem; margin-bottom: 4px; }
+  h2 { font-size: 1.05rem; margin: 24px 0 10px; color: var(--accent); }
+  .hint { color: var(--ink-soft); font-size: .85rem; margin-bottom: 12px; }
+  .btn-primary {
+    display: inline-block; min-height: 44px; padding: 12px 24px; border: none;
+    cursor: pointer; background: var(--accent); color: var(--accent-ink);
+    border-radius: 12px; font-weight: 600;
+  }
+  .btn-secondary {
+    display: inline-block; min-height: 44px; padding: 12px 24px; cursor: pointer;
+    background: var(--surface-2); color: var(--ink);
+    border: 1px solid var(--border); border-radius: 12px; font-weight: 600;
+  }
+  .btn-danger {
+    display: inline-block; min-height: 44px; padding: 12px 24px; cursor: pointer;
+    background: transparent; color: var(--danger);
+    border: 1px solid var(--danger); border-radius: 12px; font-weight: 600;
+  }
+  input, textarea, select {
+    width: 100%; min-height: 44px; padding: 10px 12px; border-radius: 10px;
+    border: 1px solid var(--border); background: var(--surface-2);
+    color: var(--ink); font: inherit;
+  }
+  input:focus, textarea:focus, select:focus {
+    outline: 2px solid var(--accent); outline-offset: 1px;
+  }
+  .field-error { color: var(--danger); font-size: .85rem; margin-top: 6px; }
+  .skeleton {
+    border-radius: var(--radius); background: var(--surface-2);
+    min-height: 96px; animation: pulse 1.4s ease-in-out infinite;
+  }
+  @keyframes pulse { 0%,100% { opacity: .55; } 50% { opacity: .9; } }
+  .state-label {
+    display: inline-block; font-size: .7rem; letter-spacing: .12em;
+    text-transform: uppercase; color: var(--ink-soft);
+    border: 1px dashed var(--border); border-radius: 999px;
+    padding: 3px 10px; margin-bottom: 10px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>&lt;Feature name&gt;</h1>
+  <p class="hint">Mockup for spec &lt;NNN&gt;. 390px first; widen the window for
+  desktop. Synthetic data only. Approval is recorded in 05-ui.md.</p>
+
+  <!-- ===== Screen: <name> — actor: <who sees this> ===== -->
+  <h2>&lt;Screen name&gt; — success state</h2>
+  <div class="card">
+    <span class="state-label">success</span>
+    <p>&lt;Realistic content at realistic volume — a full list, not three rows.&gt;</p>
+    <p style="margin-top:14px">
+      <button class="btn-primary">&lt;Primary action&gt;</button>
+      <button class="btn-secondary">&lt;Secondary&gt;</button>
+    </p>
+  </div>
+
+  <h2>&lt;Screen name&gt; — empty state</h2>
+  <div class="card">
+    <span class="state-label">empty</span>
+    <p>&lt;What a first-time user sees, and the one action that fills it.&gt;</p>
+  </div>
+
+  <h2>&lt;Screen name&gt; — loading state</h2>
+  <div class="card">
+    <span class="state-label">loading</span>
+    <div class="skeleton"></div>
+  </div>
+
+  <h2>&lt;Screen name&gt; — validation error</h2>
+  <div class="card">
+    <span class="state-label">validation</span>
+    <input value="&lt;invalid input&gt;" aria-invalid="true">
+    <p class="field-error">&lt;Exact error from 03-contract.md&gt;</p>
+  </div>
+
+  <h2>&lt;Screen name&gt; — denied state</h2>
+  <div class="card">
+    <span class="state-label">denied</span>
+    <p>&lt;What an unauthorized actor sees. No existence leak.&gt;</p>
+  </div>
+
+  <h2>&lt;Screen name&gt; — conflict state</h2>
+  <div class="card">
+    <span class="state-label">conflict</span>
+    <p>&lt;Stale data, double-submit, capacity reached — and the recovery path.&gt;</p>
+  </div>
+
+  <h2>Destructive action — confirmation</h2>
+  <div class="card">
+    <span class="state-label">confirm</span>
+    <p>&lt;Name the consequence in plain words before the button.&gt;</p>
+    <p style="margin-top:14px">
+      <button class="btn-danger">&lt;Delete / cancel / refund&gt;</button>
+      <button class="btn-secondary">Keep it</button>
+    </p>
+  </div>
+
+  <!-- Duplicate the block above per screen and per permitted actor.
+       A screen an actor may not see gets a denied-state card, not silence. -->
+</div>
+</body>
+</html>
